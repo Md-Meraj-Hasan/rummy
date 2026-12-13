@@ -21,10 +21,22 @@ function renderLastRoundCards(){
   state.lastRoundViewIndex=Math.max(0,Math.min(state.lastRoundViewIndex,players.length-1));
   const pi=state.lastRoundViewIndex, p=players[pi], hand=p.hand||[], groups=p.groups||[];
   const groupByIndex={}, groupTitles={pure:'PURE SEQ',impure:'IMPURE SEQ',set:'SET'};
-  groups.forEach((g,gi)=>(g.indices||[]).forEach(i=>{if(groupByIndex[i]===undefined)groupByIndex[i]={kind:g.kind,num:gi+1};}));
+  const reviewPalette=[
+    ['#087A2D','#BDF5C9','#075D25'],['#0759B5','#C9E2FF','#06458A'],
+    ['#A64B00','#FFE0B2','#7A3500'],['#7B2CBF','#E9D5FF','#5A189A'],
+    ['#B51F48','#FFD6E0','#8D1637'],['#087E8B','#C9F4F4','#075E66'],
+    ['#8A6D00','#FFF3A6','#655000'],['#4F5D75','#DDE3EE','#354052']
+  ];
+  groups.forEach((g,gi)=>{
+    const palette=reviewPalette[gi%reviewPalette.length];
+    (g.indices||[]).forEach(i=>{if(groupByIndex[i]===undefined)groupByIndex[i]={kind:g.kind,num:gi+1,palette};});
+  });
   const cardsHtml=hand.map((c,i)=>{
-    const g=groupByIndex[i], kind=g?.kind||'loose', labelText=g?`${groupTitles[g.kind]||g.kind.toUpperCase()} ${g.num}`:'UNMATCHED';
-    return `<div class="final-card-tile ${kind}"><div class="final-card-face">${cardHtml(c,-1)}</div><div class="final-card-label">${labelText}</div></div>`;
+    const g=groupByIndex[i], kind=g?.kind||'loose';
+    const labelText=g?`${groupTitles[g.kind]||g.kind.toUpperCase()} ${g.num}`:'UNMATCHED';
+    const palette=g?.palette||['#B9AAB5','#FFFEFF','#332833'];
+    const style=`--review-edge:${palette[0]};--review-face:${palette[1]};--review-ink:${palette[2]}`;
+    return `<div class="final-card-tile ${kind}" style="${style}"><div class="final-card-face">${cardHtml(c,-1)}</div><div class="final-card-label">${labelText}</div></div>`;
   }).join('');
   const used=new Set();groups.forEach(g=>(g.indices||[]).forEach(i=>used.add(i)));
   const loose=hand.filter((c,i)=>!used.has(i));
