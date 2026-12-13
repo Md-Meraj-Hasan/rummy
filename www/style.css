@@ -289,3 +289,61 @@ html,body{height:100%;overflow:hidden!important}
 .final-review-screen .final-board-groups{padding-top:8px!important}
 .final-review-screen .final-board-penalty{padding-bottom:8px!important}
 @media(max-width:380px){.final-review-screen .final-cards-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.final-review-screen .final-card-tile{height:clamp(100px,28vw,125px)!important}}
+
+
+/* Scoreboard final-card page only: match the Python reference card proportions,
+   per-group colour palette and four-card sequence without touching the live board. */
+.final-review-screen .final-cards-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:5px!important;
+  align-items:start!important;
+}
+.final-review-screen .final-card-tile{
+  height:auto!important;
+  min-height:0!important;
+  padding:3px!important;
+  gap:2px!important;
+  justify-content:flex-start!important;
+  border:3px solid var(--review-edge,#b9aab5)!important;
+  background:var(--review-face,#fff)!important;
+  color:var(--review-ink,#332833)!important;
+  overflow:visible!important;
+}
+.final-review-screen .final-card-face{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:0.675!important;
+  min-height:0!important;
+}
+.final-review-screen .final-card-face .card{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:0.675!important;
+  box-sizing:border-box!important;
+  border:2px solid var(--review-edge,#b9aab5)!important;
+  background:var(--review-face,#fff)!important;
+  color:var(--review-ink,#332833)!important;
+  overflow:hidden!important;
+}
+.final-review-screen .final-card-face .card.red{color:#c52235!important}
+.final-review-screen .final-card-face .card:not(.red){color:#17221f!important}
+.final-review-screen .final-card-label{
+  flex:0 0 auto!important;
+  min-height:20px!important;
+  height:auto!important;
+  padding:2px 0!important;
+  color:var(--review-ink,#332833)!important;
+  font-size:clamp(8px,2.2vw,12px)!important;
+  line-height:1.05!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:380px){
+  .final-review-screen .final-cards-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .final-review-screen .final-card-tile{padding:2px!important;border-width:2px!important}
+}
