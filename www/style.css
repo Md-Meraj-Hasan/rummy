@@ -401,3 +401,24 @@ html,body{height:100%;overflow:hidden!important}
 .tp-result{padding:8px;background:#fff8e9;border:1px solid #d9bc77;border-radius:10px;color:#392a1c}
 .tp-result button{width:100%;margin:4px 0}.tp-foot{display:flex;justify-content:center}
 @media(max-width:360px){.tp-player{padding:6px;font-size:11px}.tp-actions button{font-size:11px}}
+
+
+/* Court Piece partnership board */
+.cp-head{text-align:center;background:linear-gradient(135deg,#173d35,#09251f);color:#fff}
+.cp-head h2{color:#f6d98c;margin:3px 0 7px}.cp-head p{margin:7px 0}
+.cp-score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cp-team{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px;border-radius:10px;background:#f5f0df;color:#25382d;text-align:center}
+.cp-team strong{font-size:25px;color:#93651c}.cp-team small{font-size:11px}
+.cp-board{background:radial-gradient(ellipse at center,#267653,#0b3c2a);color:#fff;min-height:190px}
+.cp-seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cp-seat{display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:9px;background:#ffffff20;border:1px solid #ffffff55;text-align:center;font-size:12px}
+.cp-seat.cp-active{background:#f9e5a8;color:#352714;border:2px solid #d5a43d}
+.cp-trick{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;min-height:82px;margin-top:12px}
+.cp-trick-card{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;color:#1c2d25;border-radius:8px;padding:8px 10px;min-width:48px;box-shadow:0 2px 5px #0004}
+.cp-trick-card small{font-size:9px;color:#6b5364}.cp-trick-card b{font-size:21px}
+.cp-controls{text-align:center}.cp-suits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cp-suits button,.cp-hand button,.cp-foot button,.cp-controls>button{min-height:43px;border:1px solid #b8a16d;border-radius:9px;background:linear-gradient(145deg,#fff,#eee4cc);color:#273b30;font-weight:900;padding:7px}
+.cp-suits button{font-size:27px}.cp-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.cp-hand button{min-width:42px;font-size:15px}.cp-hand button.cp-dim{opacity:.35}
+.cp-foot{display:flex;justify-content:center}.cp-foot button{width:100%}
+@media(max-width:360px){.cp-seat{padding:6px;font-size:11px}.cp-hand button{min-width:36px;font-size:13px}}
