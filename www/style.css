@@ -443,3 +443,23 @@ html,body{height:100%;overflow:hidden!important}
 @media(max-width:360px){.g325-player{padding:6px 2px;font-size:10px}.g325-hand button{min-width:36px;font-size:13px}}
 
 .difficulty-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.difficulty-picks button{min-height:40px;border:1px solid #cbb8c8;border-radius:9px;background:#f7f0f6;color:#482443;font-weight:900}.difficulty-picks button.active{background:linear-gradient(145deg,#dff7eb,#c6eadb);border:2px solid #07845d;color:#075b43}
+
+
+/* Seep partnership capture board */
+.sp-head{text-align:center;background:linear-gradient(135deg,#643018,#2d160f);color:#fff}
+.sp-head h2{color:#ffe5a0;margin:3px 0 7px}.sp-head p{margin:7px 0}
+.sp-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sp-scores>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px;border:1px solid #d7c39b;border-radius:10px;background:#fff7e7;color:#51351b;text-align:center}
+.sp-scores strong{font-size:25px;color:#9b5b13}
+.sp-board{background:radial-gradient(ellipse at center,#34734e,#153a2a);color:#fff;text-align:center}
+.sp-board h3{color:#ffe7a6;margin:14px 0 8px}
+.sp-seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sp-seat{display:flex;flex-direction:column;gap:3px;padding:8px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff1c;font-size:12px}
+.sp-seat.sp-active{background:#fff0c4;color:#3e2b17;border:2px solid #e4ad3b}
+.sp-table{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;min-height:75px}
+.sp-table-card{display:flex;align-items:center;justify-content:center;min-width:45px;height:62px;padding:3px;border:2px solid #e8dec8;border-radius:7px;background:#fff;color:#28202a;font-size:19px;font-weight:900;box-shadow:0 2px 5px #0004}
+.sp-controls{text-align:center}.sp-hand{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.sp-hand button,.sp-foot button,.sp-result button{min-width:43px;min-height:43px;padding:7px;border:1px solid #c5a77b;border-radius:8px;background:linear-gradient(145deg,#fff,#f2e7d5);color:#50321c;font-weight:900}
+.sp-result{padding:8px;background:#fff8e9;border:1px solid #d9bc77;border-radius:10px;color:#392a1c}
+.sp-result button{width:100%;margin:4px 0}.sp-foot{display:flex;justify-content:center}
+@media(max-width:360px){.sp-seat{padding:6px;font-size:11px}.sp-hand button{min-width:37px;font-size:12px}}
