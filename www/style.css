@@ -463,3 +463,24 @@ html,body{height:100%;overflow:hidden!important}
 .sp-result{padding:8px;background:#fff8e9;border:1px solid #d9bc77;border-radius:10px;color:#392a1c}
 .sp-result button{width:100%;margin:4px 0}.sp-foot{display:flex;justify-content:center}
 @media(max-width:360px){.sp-seat{padding:6px;font-size:11px}.sp-hand button{min-width:37px;font-size:12px}}
+
+
+/* Bluff / Cheat game board */
+.bl-head{text-align:center;background:linear-gradient(135deg,#35245e,#17122e);color:#fff}
+.bl-head h2{color:#e7d8ff;margin:3px 0 8px}.bl-head p{font-size:11px;letter-spacing:.5px}
+.bl-seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bl-seat{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:9px;border:1px solid #c9bce4;border-radius:9px;background:#f6f1ff;color:#30214c;font-size:12px}
+.bl-seat strong{font-size:21px;color:#7544a9}.bl-seat small{font-size:10px}
+.bl-seat.bl-active{background:#e8dcff;border:2px solid #8d63c8}
+.bl-table{text-align:center;background:radial-gradient(ellipse at center,#47506c,#20263a);color:#fff}
+.bl-table p{color:#fff}
+.bl-pile{width:100px;height:88px;margin:14px auto 8px;border:2px dashed #d8c9f2;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffffff12}
+.bl-pile strong{font-size:28px;color:#ffe49a}.bl-pile span{font-size:10px;letter-spacing:1px}
+.bl-controls{text-align:center}.bl-claim{font-size:17px}.bl-claim b{color:#7b45b1}
+.bl-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.bl-hand button{min-width:43px;min-height:55px;border:1px solid #c9bddc;border-radius:8px;background:#fff;color:#272036;font-size:16px;font-weight:900}
+.bl-hand button.bl-picked{background:#e5d5ff;border:2px solid #7b4ab2;transform:translateY(-5px)}
+.bl-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:14px}
+.bl-actions button,.bl-result button,.bl-foot button{padding:10px 13px;border:0;border-radius:8px;background:#67429b;color:white;font-weight:800}
+.bl-actions button:disabled{opacity:.4}.bl-result{padding:10px;background:#f5efff;border-radius:10px;color:#2c2140}.bl-result button{width:100%;margin:5px 0}.bl-foot{text-align:center}
+@media(max-width:360px){.bl-seat{padding:6px;font-size:11px}.bl-hand button{min-width:38px;min-height:48px}}
