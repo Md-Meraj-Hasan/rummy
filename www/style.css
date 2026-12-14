@@ -383,3 +383,21 @@ html,body{height:100%;overflow:hidden!important}
 .cb-card.cb-legal{border:2px solid #13865b;background:#e5f8ec}
 .cb-footer{display:flex;justify-content:center;margin:8px 0}
 @media(max-width:360px){.cb-bids{grid-template-columns:repeat(5,minmax(0,1fr))}.cb-player{padding:6px;font-size:11px}}
+
+
+/* Teen Patti independent table UI */
+.tp-head{text-align:center;background:linear-gradient(135deg,#4b1745,#210d2c);color:#fff}
+.tp-head h2{color:#ffe5a3;margin:3px 0 7px}.tp-head p{margin:7px 0 2px}
+.tp-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tp-player{display:flex;flex-direction:column;gap:3px;padding:8px;border:1px solid #d9c8d8;border-radius:10px;background:#fbf5fb;color:#3c1939;font-size:12px}
+.tp-player b{font-size:14px}.tp-player small{font-weight:900;color:#80527a}
+.tp-player.tp-turn{border:2px solid #b47b18;background:#fff0c7}.tp-player.tp-folded{opacity:.45;filter:grayscale(1)}
+.tp-table{text-align:center;background:linear-gradient(145deg,#176344,#0b3927);color:#fff}
+.tp-table h3{margin:3px 0 10px;color:#ffe7a6}.tp-hand{display:flex;justify-content:center;gap:10px;min-height:104px;align-items:center}
+.tp-card{width:clamp(58px,17vw,82px);height:clamp(84px,24vw,116px);display:flex;align-items:center;justify-content:center;border:2px solid #e5d8bd;border-radius:9px;background:#fff;color:#29172b;font-size:clamp(19px,5vw,27px);font-weight:900;box-shadow:0 3px 8px #0004}
+.tp-controls{text-align:center}.tp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tp-actions button,.tp-result button,.tp-foot button{min-height:43px;border:1px solid #9a6a91;border-radius:9px;background:linear-gradient(145deg,#fff,#f0e1ef);color:#4b1945;font-weight:900;padding:7px 5px}
+.tp-actions button:active,.tp-result button:active{background:#e8c9e4}
+.tp-result{padding:8px;background:#fff8e9;border:1px solid #d9bc77;border-radius:10px;color:#392a1c}
+.tp-result button{width:100%;margin:4px 0}.tp-foot{display:flex;justify-content:center}
+@media(max-width:360px){.tp-player{padding:6px;font-size:11px}.tp-actions button{font-size:11px}}
