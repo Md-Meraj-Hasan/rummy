@@ -484,3 +484,25 @@ html,body{height:100%;overflow:hidden!important}
 .bl-actions button,.bl-result button,.bl-foot button{padding:10px 13px;border:0;border-radius:8px;background:#67429b;color:white;font-weight:800}
 .bl-actions button:disabled{opacity:.4}.bl-result{padding:10px;background:#f5efff;border-radius:10px;color:#2c2140}.bl-result button{width:100%;margin:5px 0}.bl-foot{text-align:center}
 @media(max-width:360px){.bl-seat{padding:6px;font-size:11px}.bl-hand button{min-width:38px;min-height:48px}}
+
+
+/* Badam Saat independent sequence board */
+.bd-head{text-align:center;background:linear-gradient(135deg,#5b214b,#27132e);color:#fff}
+.bd-head h2{color:#ffe5a0;margin:3px 0 7px}.bd-head p{margin:7px 0}
+.bd-seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.bd-seat{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px;border:1px solid #d7c5d4;border-radius:9px;background:#fff6fc;color:#43203c;font-size:12px}
+.bd-seat strong{font-size:22px;color:#8a3c70}.bd-seat small{font-size:10px}
+.bd-seat.bd-active{border:2px solid #c18b24;background:#fff0c6}
+.bd-board{background:radial-gradient(ellipse at center,#276c50,#123d2e);color:#fff;text-align:center}
+.bd-board h3{color:#ffe7a6;margin:3px 0 12px}
+.bd-row{display:grid;grid-template-columns:24px repeat(13,minmax(0,1fr));gap:2px;align-items:center;margin:7px 0}
+.bd-suit{font-size:19px}.bd-slot{display:flex;align-items:center;justify-content:center;min-width:0;height:30px;border:1px solid #ffffff55;border-radius:4px;background:#ffffff12;color:#ffffff80;font-size:clamp(8px,2.5vw,13px);font-weight:900}
+.bd-slot.bd-filled{background:#fff;color:#20352a;border-color:#f1dcae;box-shadow:0 1px 3px #0004}
+.bd-board small{display:block;margin-top:9px;color:#e6f4e9}
+.bd-controls{text-align:center}.bd-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.bd-hand button,.bd-controls>button,.bd-result button,.bd-foot button{min-width:40px;min-height:44px;padding:7px 5px;border:1px solid #cbb7c7;border-radius:8px;background:linear-gradient(145deg,#fff,#f1e8ef);color:#48243f;font-weight:900}
+.bd-hand button.bd-legal{border:2px solid #13865b;background:#dff8e9;color:#075b3c}
+.bd-hand button.bd-dim{opacity:.42}
+.bd-result{padding:9px;border:1px solid #dfc58a;border-radius:10px;background:#fff8e8;color:#49351b}
+.bd-result button{width:100%;margin:4px 0}.bd-foot{display:flex;justify-content:center}
+@media(max-width:360px){.bd-row{grid-template-columns:20px repeat(13,minmax(0,1fr));gap:1px}.bd-slot{height:26px;font-size:8px}.bd-suit{font-size:16px}.bd-hand button{min-width:35px;font-size:12px}}
