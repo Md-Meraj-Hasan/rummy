@@ -359,3 +359,27 @@ html,body{height:100%;overflow:hidden!important}
 .mode-selected{font-size:9px;font-weight:900;color:#075b43}
 .mode-default-note{text-align:center;margin-top:9px;color:#5e4a5c;font-size:12px}
 @media(min-width:520px){.mode-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mode-card{min-height:100px}}
+
+/* Call Break standalone table and hand */
+.cb-top{text-align:center;background:linear-gradient(135deg,#173d2d,#0b2119);color:#fff}
+.cb-top h2{margin:4px 0 8px;color:#ffe39a}
+.cb-top p{margin:8px 0 2px}
+.cb-score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cb-player{display:flex;flex-direction:column;gap:3px;padding:9px;border:1px solid #c7d8ce;border-radius:10px;background:#f2f8f4;color:#183b2b;font-size:12px}
+.cb-player b{font-size:14px}
+.cb-player.cb-current{border:2px solid #13865b;background:#d9f5e7}
+.cb-table{text-align:center;min-height:100px}
+.cb-trick{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;min-height:75px}
+.cb-trick-card{width:54px;height:72px;border:2px solid #d5dce0;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:21px;font-weight:900;box-shadow:0 2px 5px #0002}
+.cb-trick-card small{font-size:9px;color:#68736d}
+.cb-controls{text-align:center}
+.cb-bids{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:center}
+.cb-bids b{grid-column:1/-1}
+.cb-bids button,.cb-card{min-height:38px;border:1px solid #b9c9bf;border-radius:8px;background:#fff;color:#173b2a;font-weight:900}
+.cb-bids button:active,.cb-card:active{background:#c9efda}
+.cb-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.cb-card{min-width:44px;padding:7px 5px;font-size:15px}
+.cb-card.cb-illegal{opacity:.42}
+.cb-card.cb-legal{border:2px solid #13865b;background:#e5f8ec}
+.cb-footer{display:flex;justify-content:center;margin:8px 0}
+@media(max-width:360px){.cb-bids{grid-template-columns:repeat(5,minmax(0,1fr))}.cb-player{padding:6px;font-size:11px}}
