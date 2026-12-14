@@ -71,8 +71,9 @@ function tpRunAI(){let guard=0;while(tp.phase==='play'&&tp.turn!==0&&guard++<8){
  if(strength<threshold&&tp.turns>7&&Math.random()<0.35){tpFold(p);continue}
  tpBet(p,false);
  }}
+function tpShow(p,other){const cost=Math.min(tp.chips[p],tp.seen[p]?tp.stake*2:tp.stake);tpPut(p,cost);const cmp=tpCompare(tp.hands[p],tp.hands[other]);tpSettle(cmp>0?p:other)}
 function tpSettle(w){if(tp.phase!=='play')return;tp.phase='result';tp.winner=w;tp.chips[w]+=tp.pot;tp.message=tpLabel(w)+' wins '+tp.pot+' chips with '+tpHandName(tp.hands[w])+'.';tpRender()}
-function tpAction(action){if(tp.phase!=='play'||tp.turn!==0)return;if(action==='look'){tp.seen[0]=true;tp.message='You looked at your cards: '+tp.hands[0].map(tpName).join(' · ');tpRender();return}if(action==='pack'){tpFold(0);return}if(action==='blind'){tpBet(0,false);return}if(action==='seen'){tpBet(0,true);return}if(action==='show'){const alive=tpAlive();if(alive.length!==2)return;const other=alive.find(x=>x!==0);tpSettle(tpCompare(tp.hands[0],tp.hands[other])>=0?0:other);return}}
+function tpAction(action){if(tp.phase!=='play'||tp.turn!==0)return;if(action==='look'){tp.seen[0]=true;tp.message='You looked at your cards: '+tp.hands[0].map(tpName).join(' · ');tpRender();return}if(action==='pack'){tpFold(0);return}if(action==='blind'){tpBet(0,false);return}if(action==='seen'){tpBet(0,true);return}if(action==='show'){const alive=tpAlive();if(alive.length!==2)return;const other=alive.find(x=>x!==0);if(tp.seen[0]&&!tp.seen[other])return;tpShow(0,other);return}}
 function tpNext(){tp.dealer=(tp.dealer+1)%4;tpStart()}
 function tpRender(){
  screen.classList.remove('final-review-screen');screen.classList.add('game-screen');state.page='teenpatti';
@@ -80,7 +81,7 @@ function tpRender(){
  const players=[0,1,2,3].map(p=>'<div class="tp-player '+(p===tp.turn&&tp.phase==='play'?'tp-turn':'')+' '+(!tp.active[p]?'tp-folded':'')+'"><b>'+tpLabel(p)+'</b><span>'+(tp.active[p]?'IN HAND':'PACKED')+'</span><span>🪙 '+tp.chips[p]+'</span><small>'+(tp.seen[p]?'SEEN':'BLIND')+'</small></div>').join('');
  const cards=me.map(c=>'<div class="tp-card">'+(mine?'<b>'+tpName(c)+'</b>':'<b>🂠</b>')+'</div>').join('');
  let controls='';
- if(tp.phase==='play'&&tp.turn===0){controls='<div class="tp-actions">'+(tp.seen[0]?'':'<button data-tp="look">👁 LOOK</button>')+'<button data-tp="blind">BLIND · '+tpNeed(0)+'</button><button data-tp="seen">CHAAL · '+Math.max(1,tp.stake*2)+'</button><button data-tp="pack">PACK</button>'+(alive.length===2?'<button data-tp="show">SHOW</button>':'')+'</div>'}
+ if(tp.phase==='play'&&tp.turn===0){controls='<div class="tp-actions">'+(tp.seen[0]?'':'<button data-tp="look">👁 LOOK</button>')+(tp.seen[0]?'':'<button data-tp="blind">BLIND · '+tpNeed(0)+'</button>')<button data-tp="seen">CHAAL · '+Math.max(1,tp.stake*2)+'</button><button data-tp="pack">PACK</button>'+(alive.length===2&&(!tp.seen[0]||tp.seen[alive.find(x=>x!==0)])?'<button data-tp="show">SHOW</button>':'')+'</div>'}
  else if(tp.phase==='play')controls='<p>Computer is playing…</p>';
  else controls='<div class="tp-result"><h3>'+(tp.phase==='result'?'🏆 '+tpLabel(tp.winner)+' WINS':'TEEN PATTI')+'</h3>'+[0,1,2,3].map(p=>'<p>'+tpLabel(p)+': '+tp.hands[p].map(tpName).join(' ')+' · '+tpHandName(tp.hands[p])+'</p>').join('')+'<button data-tp="next">▶ NEXT HAND</button><button data-tp="menu">GAME MENU</button></div>';
  screen.innerHTML='<section class="panel tp-head"><h2>🎴 TEEN PATTI</h2><b>HAND '+tp.handNo+' · BOOT '+tp.boot+' · POT '+tp.pot+'</b><p>'+tp.message+'</p></section><section class="panel tp-players">'+players+'</section><section class="panel tp-table"><h3>YOUR THREE CARDS</h3><div class="tp-hand">'+cards+'</div><p>'+(mine?tpHandName(me):'Your cards are face down')+'</p></section><section class="panel tp-controls">'+controls+'</section><div class="tp-foot">'+(tp.phase==='play'?'<button data-tp="menu">GAME MENU</button>':'')+'</div>';
