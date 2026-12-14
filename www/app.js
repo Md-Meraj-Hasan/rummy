@@ -140,12 +140,15 @@ function spLabel(p){return ['YOU','PARTNER','OPPONENT A','OPPONENT B'][p]}
 function spTeam(p){return p%2===0?0:1}
 function spCardPoints(c){if(c.s==='♠')return c.r===1?1:c.r>=11?10:c.r;if(c.s==='♦'&&c.r===10)return 6;return 0}
 function spFindCapture(card,table){
- const candidates=[];
- for(let mask=1;mask<(1<<table.length);mask++){const group=table.filter((_,i)=>mask&(1<<i));const sum=group.reduce((n,c)=>n+c.r,0);
-  if(card.r<=10&&sum===card.r)candidates.push(group);
-  if(card.r>=11&&group.length===1&&group[0].r===card.r)candidates.push(group);
+ if(card.r>=11)return table.find(c=>c.r===card.r)?[table.find(c=>c.r===card.r)]:null;
+ let best=null;
+ function walk(start,sum,group){
+  if(sum===card.r){if(!best||group.length>best.length)best=group.slice();return}
+  if(sum>card.r)return;
+  for(let i=start;i<table.length;i++){group.push(table[i]);walk(i+1,sum+table[i].r,group);group.pop()}
  }
- return candidates.sort((a,b)=>b.length-a.length)[0]||null;
+ walk(0,0,[]);
+ return best;
 }
 function spStart(){seep.round++;seep.hands=[[],[],[],[]];seep.captured=[[],[],[],[]];seep.tricks=[0,0,0,0];seep.lastCapture=-1;const d=spDeck();seep.table=d.splice(0,4);for(let i=0;i<10;i++)for(let p=0;p<4;p++)seep.hands[(seep.dealer+1+p)%4].push(d.pop());seep.phase='play';seep.turn=(seep.dealer+1)%4;seep.message='Play a card. Capture a matching value or a combination adding to it.';spRunAI();spRender()}
 function spLegalCaptures(c){return spFindCapture(c,seep.table)}
