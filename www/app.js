@@ -96,7 +96,7 @@ function cpDeck(){const d=[];for(const s of CP_SUITS)for(const r of CP_RANKS)d.p
 function cpSort(h){h.sort((a,b)=>CP_SUITS.indexOf(a.s)-CP_SUITS.indexOf(b.s)||a.r-b.r)}
 function cpTeam(p){return p%2===0?0:1}
 function cpLabel(p){return p===0?'YOU':p===2?'PARTNER':'OPPONENT '+(p===1?'A':'B')}
-function cpStart(){cp.round++;cp.trump=null;cp.trick=[];cp.tricks=[0,0,0,0];cp.history=[];cp.roundWinner=-1;cp.hands=[[],[],[],[]];const d=cpDeck();for(let i=0;i<5;i++)for(let k=0;k<4;k++)cp.hands[(cp.dealer+1+k)%4].push(d.pop());cp.caller=(cp.dealer+1)%4;cp.turn=cp.caller;cp.phase='trump';cp.message=cp.caller===0?'Choose the trump suit.':'Opponent is choosing trump.';cpRun()}
+function cpStart(){cp.round++;cp.trump=null;cp.trick=[];cp.tricks=[0,0,0,0];cp.history=[];cp.roundWinner=-1;cp.hands=[[],[],[],[]];const d=cpDeck();cp._deck=d;for(let i=0;i<5;i++)for(let k=0;k<4;k++)cp.hands[(cp.dealer+1+k)%4].push(d.pop());cp.caller=(cp.dealer+1)%4;cp.turn=cp.caller;cp.phase='trump';cp.message=cp.caller===0?'Choose the trump suit.':'Opponent is choosing trump.';cpRun()}
 function cpCompleteDeal(){const d=cp._deck;for(let i=0;i<8;i++)for(let k=0;k<4;k++)cp.hands[(cp.dealer+1+k)%4].push(d.pop());cp.hands.forEach(cpSort);cp.phase='play';cp.turn=cp.caller;cp.message='Trump is '+cp.trump+'. Follow suit whenever possible.';cpRun()}
 function cpChooseTrump(s){if(cp.phase!=='trump'||cp.caller!==0)return;cp.trump=s;cpCompleteDeal();cpRender()}
 function cpLegal(p){const h=cp.hands[p];if(!cp.trick.length)return h.slice();const lead=cp.trick[0].card.s,follow=h.filter(c=>c.s===lead);return follow.length?follow:h.slice()}
