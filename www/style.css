@@ -441,3 +441,5 @@ html,body{height:100%;overflow:hidden!important}
 .g325-hand button{min-width:42px;font-size:15px}.g325-hand button.g325-legal{border:2px solid #16845c;background:#e0f7e9}
 .g325-foot{display:flex;justify-content:center}.g325-foot button{width:100%}
 @media(max-width:360px){.g325-player{padding:6px 2px;font-size:10px}.g325-hand button{min-width:36px;font-size:13px}}
+
+.difficulty-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.difficulty-picks button{min-height:40px;border:1px solid #cbb8c8;border-radius:9px;background:#f7f0f6;color:#482443;font-weight:900}.difficulty-picks button.active{background:linear-gradient(145deg,#dff7eb,#c6eadb);border:2px solid #07845d;color:#075b43}
