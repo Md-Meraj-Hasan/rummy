@@ -422,3 +422,22 @@ html,body{height:100%;overflow:hidden!important}
 .cp-hand button{min-width:42px;font-size:15px}.cp-hand button.cp-dim{opacity:.35}
 .cp-foot{display:flex;justify-content:center}.cp-foot button{width:100%}
 @media(max-width:360px){.cp-seat{padding:6px;font-size:11px}.cp-hand button{min-width:36px;font-size:13px}}
+
+/* 3-2-5 partner mode independent board */
+.g325-head{text-align:center;background:linear-gradient(135deg,#203b65,#101d38);color:#fff}
+.g325-head h2{color:#ffe39a;margin:3px 0 7px}.g325-head p{margin:7px 0}
+.g325-players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.g325-player{display:flex;flex-direction:column;gap:4px;padding:8px 4px;border:1px solid #c6d2e3;border-radius:9px;background:#f3f7ff;color:#1c3150;text-align:center;font-size:11px;min-width:0}
+.g325-player b{font-size:clamp(10px,2.7vw,13px)}.g325-player small{font-size:10px}
+.g325-player.g325-active{border:2px solid #d49a25;background:#fff0c8}
+.g325-board{background:radial-gradient(ellipse at center,#286d59,#103b31);color:#fff;text-align:center;min-height:115px}
+.g325-board h3{color:#ffe7a6;margin:3px 0 8px}
+.g325-trick{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;min-height:80px}
+.g325-trick-card{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;color:#172b26;border-radius:8px;padding:8px;min-width:55px;box-shadow:0 2px 5px #0004}
+.g325-trick-card small{font-size:9px;color:#685b66}.g325-trick-card b{font-size:21px}
+.g325-controls{text-align:center}.g325-suits{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
+.g325-suits button,.g325-hand button,.g325-foot button,.g325-controls>button{min-height:42px;border:1px solid #b7c5d8;border-radius:8px;background:linear-gradient(145deg,#fff,#e9eef8);color:#1c3150;font-weight:900;padding:7px}
+.g325-suits button{font-size:26px}.g325-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.g325-hand button{min-width:42px;font-size:15px}.g325-hand button.g325-legal{border:2px solid #16845c;background:#e0f7e9}
+.g325-foot{display:flex;justify-content:center}.g325-foot button{width:100%}
+@media(max-width:360px){.g325-player{padding:6px 2px;font-size:10px}.g325-hand button{min-width:36px;font-size:13px}}
