@@ -347,3 +347,15 @@ html,body{height:100%;overflow:hidden!important}
   .final-review-screen .final-cards-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   .final-review-screen .final-card-tile{padding:2px!important;border-width:2px!important}
 }
+
+/* Multi-game selector on the home menu */
+.mode-panel{padding:10px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mode-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:88px;padding:9px 5px;border:2px solid #d7c8d4;border-radius:11px;background:linear-gradient(145deg,#fff,#f4edf3);color:#3f1738;font:inherit;cursor:pointer}
+.mode-card.selected{border-color:#07845d;background:linear-gradient(145deg,#dff7eb,#c6eadb);box-shadow:inset 0 0 0 1px #07845d}
+.mode-icon{font-size:25px;line-height:1.1}
+.mode-card b{font-size:clamp(11px,3vw,14px);font-weight:900}
+.mode-card small{font-size:10px;line-height:1.15;color:#655565;text-align:center}
+.mode-selected{font-size:9px;font-weight:900;color:#075b43}
+.mode-default-note{text-align:center;margin-top:9px;color:#5e4a5c;font-size:12px}
+@media(min-width:520px){.mode-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mode-card{min-height:100px}}
